@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Rápida - Optimizador de Staff Médico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 3rem 2rem;
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+        
+        .feature-card p {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+        
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .steps {
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 4rem;
+        }
+        
+        .step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .step h3 {
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step code {
+            background: #f3f4f6;
+            padding: 0.75rem;
+            border-radius: 6px;
+            display: block;
+            margin-top: 0.5rem;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .priority-list {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .priority-list h4 {
+            color: #92400e;
+            margin-bottom: 1rem;
+        }
+        
+        .priority-list ol {
+            padding-left: 1.5rem;
+        }
+        
+        .priority-list li {
+            margin-bottom: 0.5rem;
+            color: #78350f;
+            font-weight: 600;
+        }
+        
+        .alert {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            border-left-color: #10b981;
+        }
+        
+        .alert h4 {
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+        
+        .alert-success h4 {
+            color: #065f46;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: transform 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+        
+        footer {
+            background: #f9fafb;
+            padding: 2rem;
+            text-align: center;
+            color: #6b7280;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 2rem 1rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Optimizador de Staff Médico</h1>
+            <p>Guía Rápida de Uso e Instalación</p>
+        </header>
+        
+        <div class="content">
+            <div class="section">
+                <h2>🎯 ¿Qué hace esta aplicación?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">📅</div>
+                        <h3>Visualización Inteligente</h3>
+                        <p>Calendario semanal que muestra la ocupación de médicos por hora y día en todos tus centros.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="icon">🔍</div>
+                        <h3>Detecta Oportunidades</h3>
+                        <p>Identifica automáticamente los espacios con menor ocupación donde puedes agregar más médicos.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="icon">⚡</div>
+                        <h3>Optimización Automática</h3>
+                        <p>Genera recomendaciones priorizando las especialidades más rentables para tu centro.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="icon">📊</div>
+                        <h3>Reportes Exportables</h3>
+                        <p>Descarga las recomendaciones en Excel para compartir con tu equipo.</p>
+                    </div>
+                </div>
+                
+                <div class="priority-list">
+                    <h4>🎯 Priorización de Especialidades (Por Rentabilidad):</h4>
+                    <ol>
+                        <li>🥇 Traumatología</li>
+                        <li>🥈 Ginecología</li>
+                        <li>🥉 Pediatría</li>
+                        <li>Gastroenterología</li>
+                        <li>Otorrinolaringología</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🚀 Instalación Rápida</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h3>Descargar e Instalar</h3>
+                        <p>Descarga el paquete y descomprime. Luego instala las dependencias:</p>
+                        <code>cd medical-scheduler<br>npm install</code>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Probar Localmente</h3>
+                        <p>Inicia el servidor de desarrollo para probar la aplicación:</p>
+                        <code>npm start</code>
+                        <p style="margin-top: 0.5rem;">Se abrirá automáticamente en <strong>http://localhost:3000</strong></p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Crear Repositorio en GitHub</h3>
+                        <p>Ve a <a href="https://github.com/new" target="_blank">github.com/new</a> y crea un repositorio llamado <strong>medical-scheduler</strong></p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Configurar package.json</h3>
+                        <p>Edita el archivo <code style="display: inline; background: #f3f4f6; padding: 0.2rem 0.5rem; border-radius: 4px;">package.json</code> y actualiza:</p>
+                        <code>"homepage": "https://TU_USUARIO.github.io/medical-scheduler"</code>
+                        <p style="margin-top: 0.5rem;"><em>Reemplaza TU_USUARIO con tu usuario de GitHub</em></p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Subir a GitHub</h3>
+                        <p>Inicializa Git y sube tu código:</p>
+                        <code>git init<br>git add .<br>git commit -m "Initial commit"<br>git remote add origin https://github.com/TU_USUARIO/medical-scheduler.git<br>git push -u origin main</code>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Desplegar en GitHub Pages</h3>
+                        <p>¡Último paso! Despliega tu aplicación:</p>
+                        <code>npm run deploy</code>
+                        <p style="margin-top: 0.5rem;">Tu aplicación estará disponible en: <strong>https://TU_USUARIO.github.io/medical-scheduler</strong></p>
+                    </div>
+                </div>
+                
+                <div class="alert alert-success">
+                    <h4>✅ ¡Listo para Usar!</h4>
+                    <p>Una vez desplegado, espera 1-2 minutos y tu aplicación estará en línea. Puedes compartir la URL con tu equipo.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📖 Cómo Usar la Aplicación</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h3>Cargar Staff Mensual</h3>
+                        <p>Click en "Cargar Staff Mensual (Excel)" y selecciona tu archivo. El sistema procesará automáticamente todos los datos de tus médicos.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Seleccionar Centro Médico</h3>
+                        <p>Usa el selector para cambiar entre tus diferentes centros médicos (Alborada, Amazonas, Calderón, etc.)</p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Visualizar Calendario</h3>
+                        <p>La vista de calendario muestra la ocupación por día y hora:</p>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                            <li>🟢 Verde/Amarillo: Baja ocupación (oportunidad)</li>
+                            <li>🔴 Rojo: Alta ocupación</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Optimizar Automáticamente</h3>
+                        <p>Click en "Optimizar Automático" para que el sistema asigne las especialidades prioritarias en los mejores horarios disponibles.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Crear Agendas Manualmente</h3>
+                        <p>Si prefieres agregar agendas específicas, usa "Nueva Agenda" para seleccionar especialidad, día y horario.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Exportar Recomendaciones</h3>
+                        <p>Click en "Exportar" para descargar un archivo Excel con todas las recomendaciones generadas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📋 Formato del Archivo Excel</h2>
+                <p>Tu archivo debe tener una hoja llamada <strong>"CONSOLIDADO"</strong> con estas columnas:</p>
+                
+                <div style="overflow-x: auto; margin-top: 1rem;">
+                    <table style="width: 100%; border-collapse: collapse; background: white;">
+                        <thead>
+                            <tr style="background: #f3f4f6;">
+                                <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb;">Columna</th>
+                                <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb;">Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">CENTRO MÉDICO</td>
+                                <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">ALBORADA</td>
+                            </tr>
+                            <tr style="background: #f9fafb;">
+                                <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">NOMBRE MEDICO</td>
+                                <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">Dr. Juan Pérez</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">ESPECIALIDAD</td>
+                                <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">TRAUMATOLOGÍA</td>
+                            </tr>
+                            <tr style="background: #f9fafb;">
+                                <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">LUNES, MARTES, etc.</td>
+                                <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">08:00 a 13:00 (o "X" si no trabaja)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="alert" style="margin-top: 1.5rem;">
+                    <h4>💡 Formato de Horarios</h4>
+                    <p>Los horarios deben estar en formato: <strong>"HH:MM a HH:MM"</strong><br>
+                    Ejemplos válidos: "08:00 a 13:00", "8:00 a 13:00", "14:30 a 18:00"<br>
+                    Usa "X" o déjalo vacío si el médico no trabaja ese día.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🛠️ Solución de Problemas</h2>
+                
+                <div class="feature-card" style="margin-bottom: 1rem;">
+                    <h3>❌ El archivo no carga</h3>
+                    <p>• Verifica que tenga la hoja "CONSOLIDADO"<br>
+                       • Revisa que las columnas tengan los nombres correctos<br>
+                       • Asegúrate del formato de horarios</p>
+                </div>
+                
+                <div class="feature-card" style="margin-bottom: 1rem;">
+                    <h3>❌ Página en blanco después de desplegar</h3>
+                    <p>• Verifica que "homepage" en package.json esté correcto<br>
+                       • Espera 5-10 minutos después del primer deploy<br>
+                       • Limpia caché: <code style="display: inline; background: #f3f4f6; padding: 0.2rem 0.5rem;">npm run deploy</code></p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>❌ Error al hacer push a GitHub</h3>
+                    <p>• Asegúrate de tener permisos en el repositorio<br>
+                       • Verifica que la URL remota sea correcta<br>
+                       • Intenta: <code style="display: inline; background: #f3f4f6; padding: 0.2rem 0.5rem;">git pull origin main --rebase</code></p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📞 Recursos Adicionales</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📄 README.md</h3>
+                        <p>Documentación completa del proyecto con todos los detalles técnicos.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>🚀 DEPLOYMENT.md</h3>
+                        <p>Guía detallada paso a paso para desplegar en GitHub Pages.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📊 ejemplo_staff.xlsx</h3>
+                        <p>Archivo de ejemplo con el formato correcto para empezar a probar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Optimizador de Staff Médico v1.0</strong></p>
+            <p>Sistema inteligente de gestión y optimización de agendas médicas</p>
+            <p style="margin-top: 1rem;">© 2025 - Desarrollado con React + GitHub Pages</p>
+        </footer>
+    </div>
+</body>
+</html>
